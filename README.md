@@ -1,217 +1,578 @@
-# Smart Yacht Event Planner & Memory Vault
+# 🛥️ Smart Yacht Event Planner & Memory Vault
 
-A full Laravel 11 + Inertia.js + React implementation of the project spec you provided:
-role-based auth, yacht search & booking, payments & invoices, reviews & wishlist,
-a Memory Vault, support tickets, weather, notifications, an audit log, and an admin
-console with reports (PDF/CSV) — all styled to match the mockups you shared.
+A full-stack yacht management, booking, and event planning platform designed to provide a seamless experience for **customers, fleet managers, and administrators**.
 
-## Honest notes before you run it
+The system combines yacht discovery and booking with marina management, event planning, payments, reviews, notifications, weather information, a personal Memory Vault, customer support, and comprehensive administrative tools.
 
-- **Not composer-installed here.** I built this in a sandbox that can't reach Packagist,
-  so every PHP file is hand-written and carefully reviewed, but not machine-compiled.
-  Run `composer install` as step 1 below — if anything doesn't resolve, it'll surface
-  immediately as a clear autoload/class error, usually a one-line fix.
-- **Database defaults to SQLite** (`config/database.php`, `DB_CONNECTION=sqlite` in
-  `.env.example`) so `migrate --seed` works with zero setup. Switch to `mysql`/`pgsql`
-  by changing `DB_CONNECTION` and filling in the `DB_HOST`/`DB_DATABASE`/etc. block.
-- **Sessions/cache/queue default to `file`/`file`/`sync`** — no extra database tables,
-  no worker process required. Nothing in this app queues jobs, so `sync` is genuinely
-  fine; switch to `database`/`redis` only if you add background jobs later.
-- **Mail defaults to the `log` driver** — booking/payment/support emails are written to
-  `storage/logs/laravel.log` instead of sent, so the app runs with zero mail setup. Set
-  `MAIL_MAILER=smtp` and fill in `MAIL_HOST`/`MAIL_USERNAME`/`MAIL_PASSWORD` to send real mail.
-- **Excel export is CSV**, not a true `.xlsx` binary — it opens perfectly in Excel/Sheets,
-  but if you want native `.xlsx` formatting, add `maatwebsite/excel` and swap the CSV
-  stream in `Admin\ReportController::exportBookingsCsv()`.
-- **Weather uses Open-Meteo**, which needs no API key, so the Weather module works out
-  of the box. If you'd rather use OpenWeatherMap, swap the URL/response mapping in
-  `app/Services/WeatherService.php`.
-- **Payments are a stand-in**, not a real Stripe/PayPal integration — `PaymentController`
-  records the transaction and generates an invoice so the whole flow works end-to-end;
-  swap in a real gateway SDK when you're ready to take real money.
+---
 
-## Setup
+## ✨ Features
 
-The project now ships a complete Laravel 11 skeleton (`artisan`, `public/index.php`,
-`config/*`, `storage/*`, `bootstrap/providers.php`) alongside the app code, so this
-is a normal `composer install` away from running:
+### 👤 Role-Based Access Control
+
+The platform supports three user roles with dedicated functionality:
+
+* **Customer**
+
+  * Browse yachts and marinas
+  * Search and filter yachts
+  * Create and manage bookings
+  * Make payments
+  * View invoices and payment history
+  * Add reviews and ratings
+  * Save favorite yachts
+  * Manage personal memories
+  * Create support tickets
+  * Receive notifications
+
+* **Fleet Manager**
+
+  * Manage assigned yachts
+  * Manage bookings
+  * Approve or reject booking requests
+  * Monitor yacht availability
+  * View fleet-related information
+
+* **Administrator**
+
+  * Manage users
+  * Manage yachts and yacht images
+  * Manage marinas
+  * Manage amenities
+  * Manage events
+  * Monitor bookings and payments
+  * Manage platform settings
+  * View audit logs
+  * Generate reports
+  * Monitor revenue and customer activity
+
+---
+
+## 🛥️ Yacht Management
+
+* Browse available yachts
+* Yacht detail pages
+* Yacht search and filtering
+* Yacht images and galleries
+* Marina association
+* Amenities
+* Availability information
+* Yacht reviews and ratings
+* Favorite/wishlist functionality
+* Admin yacht management
+
+---
+
+## 📅 Booking & Event Management
+
+The booking system provides an end-to-end reservation workflow.
+
+* Create bookings
+* Booking status management
+* Booking history
+* Booking approval/rejection
+* Booking status history
+* Event discovery
+* Event details
+* Event management
+* Customer booking dashboard
+* Fleet manager booking dashboard
+
+---
+
+## 💳 Payments & Invoices
+
+A complete payment workflow is included for demonstration purposes.
+
+* Payment processing workflow
+* Payment records
+* Payment history
+* Booking payment status
+* Automatic invoice generation
+* Printable/downloadable receipts
+* Payment success and failure pages
+
+> **Note:** The current implementation uses a simulated payment workflow. A production payment provider such as Stripe or PayPal can be integrated later.
+
+---
+
+## ⭐ Reviews & Favorites
+
+Customers can interact with yachts through:
+
+* Ratings
+* Reviews
+* Favorite/wishlist functionality
+* Review management
+
+---
+
+## 🧠 Memory Vault
+
+The **Memory Vault** allows customers to preserve personal memories related to their yacht experiences.
+
+* Memory timeline
+* Gallery view
+* Memory uploads
+* Memory files
+* Personal memory management
+
+---
+
+## 🌊 Marina & Weather Management
+
+The system includes dedicated marina functionality.
+
+* Browse marinas
+* Marina details
+* Yachts available at each marina
+* Marina search and sorting
+* Weather information
+* Cached weather data
+
+Weather information is retrieved using **Open-Meteo**, which does not require an API key.
+
+---
+
+## 🔔 Notifications
+
+Users receive notifications for important system events, including:
+
+* Booking confirmations
+* Booking status updates
+* Booking cancellations
+* Payment confirmations
+* Support ticket replies
+* New booking notifications for administrators
+
+---
+
+## 🎫 Customer Support
+
+A built-in support ticket system allows customers and administrators to communicate.
+
+* Create support tickets
+* View support tickets
+* Ticket status management
+* Threaded replies
+* Support notifications
+
+---
+
+## 📊 Admin Dashboard & Reports
+
+The administration console provides centralized system management.
+
+### Dashboard
+
+* System statistics
+* Booking information
+* Revenue overview
+* Customer information
+* Activity monitoring
+
+### Reports
+
+* Booking reports
+* Revenue reports
+* Customer reports
+* Marina reports
+* PDF report generation
+* CSV data export
+
+### Audit Logging
+
+Important administrative activities are recorded through the audit log system.
+
+---
+
+# 🛠️ Technology Stack
+
+| Layer            | Technology                  |
+| ---------------- | --------------------------- |
+| Backend          | Laravel / PHP               |
+| Frontend         | React.js                    |
+| SPA Architecture | Inertia.js                  |
+| Styling          | Tailwind CSS                |
+| Build Tool       | Vite                        |
+| Database         | SQLite / MySQL / PostgreSQL |
+| Authentication   | Laravel Authentication      |
+| API / Weather    | Open-Meteo                  |
+| PDF Generation   | Laravel PDF workflow        |
+| Package Manager  | Composer / npm              |
+
+---
+
+# 🎨 UI & Design
+
+The application uses a modern nautical-inspired interface designed around a clean, premium visual style.
+
+### Design characteristics
+
+* Responsive layouts
+* Modern card-based UI
+* Rounded components
+* Navy and indigo color palette
+* Editorial-style typography
+* Responsive navigation
+* Dark and light themes
+* Interactive UI components
+* Mobile-friendly layouts
+
+### Theme Support
+
+The application includes a complete **Dark / Light mode** system.
+
+The selected theme:
+
+* Automatically detects the operating system preference
+* Persists across page reloads
+* Updates the entire application
+* Works across authentication, dashboards, forms, and content pages
+
+---
+
+# 📁 Project Structure
+
+```text
+smart-yacht-event-planner/
+│
+├── app/
+│   ├── Console/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   ├── Middleware/
+│   │   └── Requests/
+│   ├── Models/
+│   ├── Notifications/
+│   ├── Providers/
+│   └── Services/
+│
+├── bootstrap/
+│
+├── config/
+│
+├── database/
+│   ├── migrations/
+│   └── seeders/
+│
+├── public/
+│
+├── resources/
+│   ├── css/
+│   ├── js/
+│   │   ├── Components/
+│   │   ├── Context/
+│   │   ├── Layouts/
+│   │   └── Pages/
+│   └── views/
+│
+├── routes/
+│
+├── storage/
+│
+├── artisan
+├── composer.json
+├── package.json
+├── tailwind.config.js
+├── vite.config.js
+└── README.md
+```
+
+---
+
+# 🚀 Installation & Setup
+
+## Requirements
+
+Make sure the following are installed:
+
+* PHP 8.2+
+* Composer
+* Node.js 18+
+* npm
+* SQLite, MySQL, or PostgreSQL
+* Git
+
+---
+
+## 1. Clone the Repository
 
 ```bash
-# 1. PHP dependencies
+git clone https://github.com/dewsithmenuka/smart-yacht-event-planner.git
+
+cd smart-yacht-event-planner
+```
+
+---
+
+## 2. Install PHP Dependencies
+
+```bash
 composer install
-# (composer's post-install scripts copy .env.example -> .env, generate the app
-#  key, create database/database.sqlite, run migrate --seed, and storage:link
-#  for you automatically — steps 5/6 below are only needed if you skip that
-#  or want to redo them by hand.)
+```
 
-# 2. Scaffold Breeze's React+Inertia auth backend, if not already present
-#    (generates AuthenticatedSessionController, RegisteredUserController, routes/auth.php —
-#    this repo already includes hand-written equivalents, so this step is
-#    usually a no-op / only needed if you're starting from a bare Breeze install)
-composer require laravel/breeze --dev
-php artisan breeze:install react
+---
+
+## 3. Install Frontend Dependencies
+
+```bash
 npm install
+```
 
-# 3. Re-copy this repo's resources/js/Pages/Auth/*.jsx and Layouts/AppLayout.jsx
-#    back over what breeze:install just generated, so you keep the mockup-matched UI.
+---
 
-# 4. Environment (skip if composer's post-install scripts already did this)
+## 4. Configure Environment
+
+Create your environment file:
+
+```bash
 cp .env.example .env
+```
+
+Generate the application key:
+
+```bash
 php artisan key:generate
+```
 
-# 5. Database + storage (skip if composer's post-install scripts already did this)
-touch database/database.sqlite   # only if using the default sqlite connection
+---
+
+## 5. Configure the Database
+
+The default configuration uses SQLite.
+
+Create the database:
+
+```bash
+touch database/database.sqlite
+```
+
+Then run migrations and seed the database:
+
+```bash
 php artisan migrate --seed
-php artisan storage:link
+```
 
-# 6. Run it
+You can alternatively configure MySQL or PostgreSQL through the `.env` file.
+
+---
+
+## 6. Create Storage Link
+
+```bash
+php artisan storage:link
+```
+
+---
+
+## 7. Start the Application
+
+Start the Laravel development server:
+
+```bash
 php artisan serve
+```
+
+In another terminal, start the Vite development server:
+
+```bash
 npm run dev
 ```
 
-RBAC's `role:` middleware alias is already registered in `bootstrap/app.php` —
-no manual wiring needed.
+The application will then be available at:
 
-### Test accounts (seeded)
+```text
+http://127.0.0.1:8000
+```
 
-| Role          | Email                      | Password |
-|---------------|----------------------------|----------|
-| Administrator | admin@smartyacht.test      | password |
-| Fleet Manager | manager@smartyacht.test    | password |
-| Fleet Manager | manager2@smartyacht.test   | password |
-| Customer      | customer@smartyacht.test   | password |
-| Customer      | customer2@smartyacht.test  | password |
-| Customer      | customer3@smartyacht.test  | password |
+---
 
-⚠️ Change or remove these before deploying anywhere real.
+# 👥 Demo Accounts
 
-## Seeders, configuration & error handling
+The database seeders provide sample accounts for testing.
 
-Everything below was verified/added on top of the original scaffold:
+| Role          | Email                       | Password   |
+| ------------- | --------------------------- | ---------- |
+| Administrator | `admin@smartyacht.test`     | `password` |
+| Fleet Manager | `manager@smartyacht.test`   | `password` |
+| Fleet Manager | `manager2@smartyacht.test`  | `password` |
+| Customer      | `customer@smartyacht.test`  | `password` |
+| Customer      | `customer2@smartyacht.test` | `password` |
+| Customer      | `customer3@smartyacht.test` | `password` |
 
-**Database seeders** (`database/seeders/`) — one focused seeder per concern, run in
-dependency order by `DatabaseSeeder`, each idempotent via `firstOrCreate`:
-`RoleSeeder` → `AdminSeeder` → `FleetManagerSeeder` → `CustomerSeeder` → `MarinaSeeder`
-→ `AmenitySeeder` → `YachtSeeder` → `EventSeeder` → `BookingSeeder` *(optional)* →
-`PaymentSeeder` *(optional)*. Re-run any single one with
-`php artisan db:seed --class=YachtSeeder`. Comment `BookingSeeder`/`PaymentSeeder` out
-of `DatabaseSeeder` if you'd rather start with an empty bookings table.
+> ⚠️ These credentials are intended for development and demonstration only. Change them before using the application in a production environment.
 
-**Project configuration** — the repo now includes the full config it was missing:
-`config/app.php`, `database.php`, `mail.php`, `filesystems.php`, `session.php`,
-`cache.php`, `queue.php`, `logging.php`, `auth.php`, `services.php`, plus `.env.example`,
-`artisan`, `public/index.php`, `bootstrap/providers.php`, and `storage/` scaffolding.
-The base `users`/`password_reset_tokens` migration was also missing (the profile-fields
-migration altered a table that was never created) — added as
-`database/migrations/0001_01_01_000000_create_users_table.php`. `vite.config.js` was
-already correctly wired to `laravel-vite-plugin` + the React plugin — no changes needed
-there. Run `php artisan storage:link` after migrating (composer's post-install script
-does this automatically — see Setup above).
+---
 
-**Error handling** — `bootstrap/app.php`'s `withExceptions()` now renders friendly
-Inertia pages for HTML requests (JSON/API requests still get Laravel's normal JSON
-error body):
-- `resources/js/Pages/Errors/NotFound.jsx` — 404, also used for 419 (expired session/CSRF)
-- `resources/js/Pages/Errors/Unauthorized.jsx` — 403 (already existed)
-- `resources/js/Pages/Errors/ServerError.jsx` — 500, **only in production** (`APP_DEBUG=false`)
-  so local dev still gets Laravel's full stack-trace page
-- **Validation errors (422)** use Inertia's normal redirect-back-with-`errors` flow —
-  explicitly excluded from the 500 catch-all. The inline `errors.field` pattern already
-  used throughout the forms (`Bookings/Create`, `Auth/Register`, etc.) is now backed by a
-  shared `resources/js/Components/InputError.jsx` for consistency.
+# 🌱 Database Seeders
 
-### Optional: enable the scheduler & queue
+The project includes dedicated seeders for the major application modules.
+
+```text
+RoleSeeder
+AdminSeeder
+FleetManagerSeeder
+CustomerSeeder
+MarinaSeeder
+AmenitySeeder
+YachtSeeder
+EventSeeder
+BookingSeeder
+PaymentSeeder
+DatabaseSeeder
+```
+
+Run all seeders with:
 
 ```bash
-php artisan schedule:work     # refreshes marina weather every 30 minutes
-php artisan queue:work        # sends booking/payment/support-reply emails asynchronously
+php artisan db:seed
 ```
 
-## What's inside
+Or run an individual seeder:
 
-```
-app/Models/                Role, User, Marina, Yacht, YachtImage, Amenity,
-                            Booking, BookingStatusHistory, Payment, Invoice,
-                            Review, Favorite, Memory, MemoryFile, SupportTicket,
-                            SupportTicketReply, ActivityLog, WeatherCache, Setting
-app/Http/Controllers/       Yacht, Booking, Payment, Review, Favorite, Dashboard,
-                            Memory, SupportTicket, Weather, Notification, Profile, Marina
-app/Http/Controllers/Admin/ User, Yacht, Marina, Setting, AuditLog, Report
-app/Http/Middleware/        EnsureUserHasRole (role:customer|fleet_manager|admin)
-app/Notifications/          BookingStatusUpdated, PaymentReceived, NewSupportReply
-app/Services/WeatherService.php   Open-Meteo client with a 30-min DB cache per marina
-app/Console/Commands/RefreshMarinaWeather.php  scheduled via routes/console.php
-
-database/migrations/       21 tables covering every module above (+ base users table)
-database/seeders/          Roles, Admin/FleetManager/Customer accounts, Marinas,
-                            Amenities, Yachts, Events, and optional sample
-                            Bookings + Payments — see "Seeders, configuration
-                            & error handling" below
-
-resources/js/Pages/
-  Welcome, Auth/Login, Auth/Register
-  Yachts/Index (search+filters), Yachts/Show (detail, booking widget, weather, reviews)
-  Marinas/Index (search+sort), Marinas/Show (detail, weather, yachts at marina)
-  Bookings/Create (wizard), Bookings/Index (history, search/status/sort filters), Bookings/Pay
-  Profile/Edit (details, avatar, password, delete account) + Profile/Partials/*
-  Memories/Index (gallery + timeline view, upload)
-  Support/Index, Support/Create, Support/Show (threaded replies)
-  Dashboard/Customer, Dashboard/Manager (approve/reject table), Dashboard/Admin (stats + chart)
-  Admin/Users, Admin/Yachts (list + create/edit form), Admin/Marinas,
-  Admin/Settings, Admin/AuditLog,
-  Admin/Reports/Index (PDF/CSV export), Admin/Reports/Revenue, Admin/Reports/Customers, Admin/Reports/Marinas
-  Errors/NotFound (404 / 419), Errors/Unauthorized (403), Errors/ServerError (500)
-
-resources/js/Layouts/AppLayout.jsx    navbar (role-aware), notification bell, footer
-resources/js/Components/              YachtCard, RatingStars, StatusBadge, AdminNav,
-                                       WeatherWidget, InputError
+```bash
+php artisan db:seed --class=YachtSeeder
 ```
 
-## Design system
+---
 
-Palette and layout come directly from your mockups: deep navy (`#142248`) hero panels, a soft
-lavender page background (`#EEF1FB`), white rounded cards (`1.25rem` radius) with a soft shadow,
-and an indigo primary action color (`#3D3F94`). Headings use **Fraunces** (a warm serif with a
-nautical, editorial feel) over **Inter** for body/UI text — see `tailwind.config.js` and
-`resources/css/app.css`.
+# 📸 Yacht & Marina Images
 
-## Dark / light theme
+The application includes a curated collection of yacht, boat, and marina photography.
 
-There's now a working theme switcher (sun/moon toggle) in the top-right of the main nav and on
-the auth screens:
+Images are selected dynamically to provide different visuals across yacht and marina cards.
 
-- `resources/js/Context/ThemeContext.jsx` — provider that reads `localStorage`, falls back to
-  the OS `prefers-color-scheme`, and keeps the `<html>` tag's `dark` class in sync.
-- `resources/js/Components/ThemeToggle.jsx` — the animated toggle button itself.
-- `resources/views/app.blade.php` has a tiny inline script that sets the class *before* React
-  hydrates, so there's no flash of the wrong theme on load.
-- Tailwind's `darkMode: 'class'` is set in `tailwind.config.js`; `resources/css/app.css` carries
-  `dark:` variants for the shared `.surface-card` / `.btn-primary` / `.btn-secondary` /
-  `.input-field` classes, and every page/component has been passed through to add matching
-  `dark:` utilities (backgrounds, text, borders, status pills, badges) so the whole app — not
-  just the shell — switches cleanly. The choice persists across reloads.
+Uploaded yacht or marina images take priority over the default stock imagery.
 
-## Yacht & marina photography
+---
 
-Every place that previously had an empty image slot or reused the same single placeholder photo
-now pulls from `resources/js/lib/stockPhotos.js` — a curated list of ~30 real, freely-licensed
-(Unsplash License: free for commercial use, no attribution required) yacht, boat, and marina
-photos. A deterministic picker (keyed off each yacht/marina's id or name) hands out a *different*
-photo to each card, so a grid of yachts or marinas doesn't look like it's showing the same boat
-over and over — until a real `cover_image`/`images` upload exists in the database, at which point
-the uploaded photo takes over automatically. This touches `YachtCard`, `Yachts/Show` (including a
-small fallback gallery strip), `Yachts/Index`, `Marinas/Index`, `Marinas/Show`, `Events/Index`,
-`Bookings/Index`, `Welcome`, and `Auth/AuthCardLayout`.
+# 📧 Email Configuration
 
-## What's deliberately left as a next step
+For development, email can be configured to use Laravel's log mail driver.
 
-- Avatar uploads are stored on the `public` disk under `avatars/` — swap to S3 or another
-  cloud disk in `config/filesystems.php` before deploying somewhere with an ephemeral filesystem.
-- Admin CRUD for the `Marinas`/`Amenities` picklists is basic (add/remove, no drag-reorder).
-- No automated test suite yet — `phpunit` is in `composer.json` and ready for one.
-- No real payment gateway, no real email sending until you configure `MAIL_MAILER` and a
-  gateway SDK.
-- The stock photos in `stockPhotos.js` are hot-linked to `images.unsplash.com` (not bundled as
-  binary files), so an internet connection is needed to see them — this keeps the repo small and
-  the license terms unambiguous. Swap in your own uploaded photos any time via the yacht/marina
-  admin forms and they'll take priority automatically.
+Emails will then be stored in:
+
+```text
+storage/logs/laravel.log
+```
+
+For actual email delivery, configure SMTP credentials in `.env`:
+
+```env
+MAIL_MAILER=smtp
+MAIL_HOST=
+MAIL_PORT=
+MAIL_USERNAME=
+MAIL_PASSWORD=
+MAIL_ENCRYPTION=
+MAIL_FROM_ADDRESS=
+MAIL_FROM_NAME=
+```
+
+---
+
+# 🌤️ Weather Service
+
+Weather data is provided through **Open-Meteo**.
+
+The service:
+
+* Requires no API key
+* Retrieves marina weather information
+* Caches weather results
+* Refreshes cached weather periodically
+
+The weather service can be found at:
+
+```text
+app/Services/WeatherService.php
+```
+
+---
+
+# ⚙️ Scheduled Tasks
+
+The project includes a scheduled weather refresh command.
+
+Run the Laravel scheduler during development:
+
+```bash
+php artisan schedule:work
+```
+
+The application can also use Laravel's queue system if asynchronous processing is enabled:
+
+```bash
+php artisan queue:work
+```
+
+---
+
+# 🔐 Security
+
+The project includes:
+
+* Role-based authorization
+* CSRF protection
+* Request validation
+* Authentication
+* Password management
+* Authorization middleware
+* Environment-based configuration
+* Audit logging
+* Protected admin routes
+
+Sensitive environment variables should **never** be committed to the repository.
+
+---
+
+# 🚧 Future Improvements
+
+The current application provides a complete working foundation, with the following improvements suitable for future versions:
+
+* [ ] Integrate Stripe or PayPal for real payments
+* [ ] Add automated feature and unit tests
+* [ ] Add real-time notifications
+* [ ] Add real-time chat
+* [ ] Move uploaded files to cloud storage such as Amazon S3
+* [ ] Add advanced analytics
+* [ ] Add native Excel `.xlsx` exports
+* [ ] Improve marina and amenity management
+* [ ] Add automated CI/CD pipelines
+* [ ] Deploy production infrastructure
+
+---
+
+# 🎓 Project Purpose
+
+This project was developed as a **full-stack web application** demonstrating practical implementation of:
+
+* Software architecture
+* Database design
+* Role-based access control
+* RESTful application development
+* Full-stack development
+* Frontend component architecture
+* Authentication and authorization
+* Transaction workflows
+* File management
+* Reporting
+* API integration
+* Responsive UI development
+
+---
+
+# 👨‍💻 Author
+
+**Menuka Dewsith**
+
+Computer Science Undergraduate
+
+GitHub: **@dewsithmenuka**
+
+---
+
+## 📄 License
+
+This project is intended primarily for educational, portfolio, and demonstration purposes.
