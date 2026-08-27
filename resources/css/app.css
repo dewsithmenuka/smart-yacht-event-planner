@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-lavender-100 text-navy-900 antialiased transition-colors duration-200;
+    @apply dark:bg-navy-950 dark:text-lavender-50;
+  }
+
+  ::selection {
+    @apply bg-indigo-600/20;
+  }
+}
+
+@layer components {
+  /* Rounded, elevated card — the recurring container shape across every mockup screen */
+  .surface-card {
+    @apply bg-white rounded-xl2 shadow-card transition-colors duration-200;
+    @apply dark:bg-navy-900 dark:shadow-none dark:ring-1 dark:ring-white/5;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-indigo-600 px-6 py-3
+           text-sm font-semibold text-white transition hover:bg-indigo-700
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply dark:focus-visible:ring-offset-navy-950;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-full border border-navy-900/15 bg-white px-6 py-3
+           text-sm font-semibold text-navy-900 transition hover:bg-lavender-50
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-900 focus-visible:ring-offset-2;
+    @apply dark:border-white/15 dark:bg-navy-900 dark:text-lavender-50 dark:hover:bg-navy-800 dark:focus-visible:ring-lavender-50 dark:focus-visible:ring-offset-navy-950;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-navy-900/10 bg-white px-4 py-3 text-sm text-navy-900
+           placeholder:text-navy-900/35 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600;
+    @apply dark:border-white/10 dark:bg-navy-900 dark:text-lavender-50 dark:placeholder:text-lavender-50/35;
+  }
+
+  .status-pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold;
+  }
+}
